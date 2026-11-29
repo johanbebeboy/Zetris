@@ -20,8 +20,8 @@ jobs:
 
       - name: Checkout MisaMinoNET and PerfectClearNET dependencies
         run: |
-          git clone --recursive https://github.com MisaMinoNET
-          git clone --recursive https://github.com PerfectClearNET
+          git clone --recursive https://github.com/ZetrisAI/MisaMinoNET.git
+          git clone --recursive https://github.com/ZetrisAI/PerfectClearNET.git
 
       - name: Install .NET Framework 4.6.1 Developer Pack
         run: choco install netfx-4.6.1-devpack -y
