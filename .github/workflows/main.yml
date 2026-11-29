@@ -5,7 +5,7 @@ on:
     branches: [ "zetrio" ]
   pull_request:
     branches: [ "zetrio" ]
-  workflow_dispatch: # Allows you to trigger the build manually from the Actions tab
+  workflow_dispatch:
 
 jobs:
   build:
@@ -16,6 +16,9 @@ jobs:
         uses: actions/checkout@v4
         with:
           submodules: recursive
+
+      - name: Install .NET Framework 4.6.1 Developer Pack
+        run: choco install netfx-4.6.1-devpack -y
 
       - name: Setup MSBuild
         uses: microsoft/setup-msbuild@v2
