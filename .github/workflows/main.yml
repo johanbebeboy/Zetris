@@ -23,6 +23,11 @@ jobs:
           git clone --recursive https://github.com/ZetrisAI/MisaMinoNET.git
           git clone --recursive https://github.com/ZetrisAI/PerfectClearNET.git
 
+      - name: Install Boost headers via vcpkg
+        run: |
+          vcpkg install boost-thread:x64-windows
+          vcpkg integrate install
+
       - name: Install .NET Framework 4.6.1 Developer Pack
         run: choco install netfx-4.6.1-devpack -y
 
