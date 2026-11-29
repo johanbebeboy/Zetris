@@ -1,0 +1,36 @@
+name: Build Zetris TETR.IO
+
+on:
+  push:
+    branches: [ "zetrio" ]
+  pull_request:
+    branches: [ "zetrio" ]
+  workflow_dispatch: # Allows you to trigger the build manually from the Actions tab
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository and submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Restore NuGet packages
+        run: nuget restore Zetris.sln
+
+      - name: Build Zetris.TETRIO
+        run: msbuild Zetris.TETRIO/Zetris.TETRIO.csproj /p:Configuration=Release /p:Platform=x64 /m
+
+      - name: Upload compiled bot artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Zetris-TETRIO-Release
+          path: |
+            Zetris.TETRIO/bin/Release/**
+            Zetris.TETRIO/bin/x64/Release/**
+          if-no-files-found: warn
