@@ -12,10 +12,16 @@ jobs:
     runs-on: windows-latest
 
     steps:
-      - name: Checkout repository and submodules
+      - name: Checkout Zetris into subfolder
         uses: actions/checkout@v4
         with:
+          path: Zetris
           submodules: recursive
+
+      - name: Checkout MisaMinoNET and PerfectClearNET dependencies
+        run: |
+          git clone --recursive https://github.com MisaMinoNET
+          git clone --recursive https://github.com PerfectClearNET
 
       - name: Install .NET Framework 4.6.1 Developer Pack
         run: choco install netfx-4.6.1-devpack -y
@@ -24,16 +30,16 @@ jobs:
         uses: microsoft/setup-msbuild@v2
 
       - name: Restore NuGet packages
-        run: nuget restore Zetris.sln
+        run: nuget restore Zetris/Zetris.sln
 
       - name: Build Zetris.TETRIO
-        run: msbuild Zetris.TETRIO/Zetris.TETRIO.csproj /p:Configuration=Release /p:Platform=x64 /m
+        run: msbuild Zetris/Zetris.TETRIO/Zetris.TETRIO.csproj /p:Configuration=Release /p:Platform=x64 /m
 
       - name: Upload compiled bot artifact
         uses: actions/upload-artifact@v4
         with:
           name: Zetris-TETRIO-Release
           path: |
-            Zetris.TETRIO/bin/Release/**
-            Zetris.TETRIO/bin/x64/Release/**
+            Zetris/Zetris.TETRIO/bin/Release/**
+            Zetris/Zetris.TETRIO/bin/x64/Release/**
           if-no-files-found: warn
